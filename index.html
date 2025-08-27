@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>თემო დიასამიძე — პორტფოლიო</title>
+  <meta name="description" content="თემო დიასამიძე — ერთგვერდიანი პორტფოლიო: Linux, Git/GitHub, GitHub Pages, Bash." />
+  <meta name="author" content="თემო დიასამიძე" />
+  <meta name="theme-color" content="#f59e0b" />
+  <link rel="icon" href="assets/favicon.png" />
+  <meta property="og:title" content="თემო დიასამიძე — პორტფოლიო" />
+  <meta property="og:description" content="Linux · Git/GitHub · GitHub Pages · WSLg" />
+  <meta property="og:type" content="website" />
+
+  <style>
+    /* ===== Theme: Sand / Terracotta (light) ===== */
+    :root{
+      --bg:#fff7ed;       /* თბილი ღია ფონური */
+      --ink:#1f2937;      /* მუქი ტექსტი */
+      --muted:#6b7280;    /* რბილი ტექსტი */
+      --card:#ffffff;     /* ბარათის ფონი */
+      --border:#f3e8ff;   /* ღია იისფერი საზღვარი */
+      --brand:#f59e0b;    /* ქარვისფერი */
+      --brand-2:#ef4444;  /* მოწითალო აქცენტი */
+      --ring:#fbbf24;     /* focus outline */
+      --maxw:1080px; --r:18px;
+      --shadow:0 16px 36px rgba(2,6,23,.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--ink);
+      background:
+        radial-gradient(1200px 700px at 10% -20%, #fde68a77, transparent 60%),
+        radial-gradient(900px 600px at 110% 0%, #fecaca66, transparent 55%),
+        var(--bg);
+      font:16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial;
+    }
+    a{color:#c2410c; text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:var(--maxw); margin:0 auto; padding:0 20px}
+    .muted{color:var(--muted)}
+
+    /* Header */
+    header{position:sticky; top:0; z-index:10; backdrop-filter:blur(8px); background:#fff7edcc; border-bottom:1px solid var(--border)}
+    nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .logo{font-weight:900; letter-spacing:.3px}
+    .nav{display:flex; gap:16px; flex-wrap:wrap}
+    .btn{
+      display:inline-flex; align-items:center; gap:8px; cursor:pointer;
+      background:linear-gradient(135deg, var(--brand), var(--brand-2));
+      color:#fff; border:0; padding:10px 14px; border-radius:12px; font-weight:800; box-shadow:var(--shadow)
+    }
+    .btn.ghost{
+      background:#ffffff; color:var(--ink);
+      border:1px solid #f59e0b55; box-shadow:none
+    }
+
+    /* Hero (centered avatar) */
+    .hero{padding:60px 0 28px; text-align:center}
+    .avatar{
+      width:160px; height:160px; margin:0 auto 12px; border-radius:50%;
+      display:grid; place-items:center; overflow:hidden; border:3px solid #f59e0b;
+      background:radial-gradient(100% 100% at 50% 0%, #ffedd5, #fed7aa); box-shadow:var(--shadow)
+    }
+    .avatar svg{width:110%; height:110%}
+    h1{margin:8px 0 6px; font:800 clamp(30px,5vw,52px)/1.05 ui-serif, Georgia, serif}
+    .lead{font-size:18px; color:var(--muted); max-width:820px; margin:0 auto 14px}
+    .hero-cta{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:10px}
+    .pill{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; background:#ffedd5; color:#7c2d12; font-weight:800}
+
+    /* Sections */
+    section{padding:28px 0}
+    section h2{margin:0 0 8px; font:800 clamp(22px,3vw,30px)/1.2 ui-serif, Georgia, serif; text-align:center}
+    .grid{display:grid; gap:16px}
+    .cols-3{grid-template-columns:repeat(3,1fr)}
+    .cols-2{grid-template-columns:repeat(2,1fr)}
+    @media (max-width:900px){ .cols-3,.cols-2{grid-template-columns:1fr} }
+
+    .card{
+      background:var(--card); border:1px solid var(--border);
+      border-radius:var(--r); padding:18px; box-shadow:var(--shadow)
+    }
+    .tag{display:inline-block; padding:4px 10px; border-radius:999px; background:#fee2e2; color:#7f1d1d; font-size:12px}
+
+    /* Form */
+    form{display:grid; gap:10px}
+    input, textarea{
+      padding:10px 12px; border-radius:12px; border:1px solid #f59e0b55; background:#fff; color:var(--ink)
+    }
+    input:focus, textarea:focus, .btn:focus{outline:3px solid var(--ring); outline-offset:2px}
+
+    /* Footer */
+    footer{padding:34px 0 48px; color:#6b7280; font-size:14px; background:#fff7ed; border-top:1px solid var(--border)}
+    .foot{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap}
+    .sep{height:1px; background:var(--border); margin:12px 0 18px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav aria-label="მთავარი ნავიგაცია">
+        <div class="logo">🏜️ თემო დიასამიძე <span class="muted">· პორტფოლიო</span></div>
+        <div class="nav">
+          <a href="#about">ჩემ შესახებ</a>
+          <a href="#projects">პროექტები</a>
+          <a href="#skills">უნარები</a>
+          <a href="#contact">კონტაქტი</a>
+          <a class="btn ghost" href="mailto:temo588@din.ge">✉️ წერილი</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="avatar" aria-label="პროფილის სილუეტი">
+          <!-- ბიჭის სილუეტის SVG პლეისჰოლდერი -->
+          <svg viewBox="0 0 128 128" role="img" aria-label="ბიჭის სილუეტი">
+            <defs>
+              <linearGradient id="g" x1="0" x2="1">
+                <stop offset="0" stop-color="#f59e0b"/>
+                <stop offset="1" stop-color="#ef4444"/>
+              </linearGradient>
+            </defs>
+            <circle cx="64" cy="64" r="64" fill="url(#g)" opacity=".2"/>
+            <!-- თავი -->
+            <circle cx="64" cy="46" r="22" fill="#fdba74"/>
+            <!-- მხრები/ტანი -->
+            <path d="M20 110c6-22 24-34 44-34s38 12 44 34" fill="#fb923c" />
+          </svg>
+        </div>
+        <span class="pill">Linux · Git · GitHub Pages · WSLg</span>
+        <h1>გამარჯობა, მე ვარ თემო დიასამიძე</h1>
+        <p class="lead">
+          საზაფხულო სკოლის დროს **დავაყენე** და **განვაახლე** Manjaro Linux, ტერმინალით ვიმუშავე საბაზო ბრძანებებით,
+          Git/GitHub-ით ვმართავ კოდს და **GitHub Pages-ზე ავაქვეყნებ** სტატიკურ საიტებს. Windows გარემოში **WSLg ავამუშავე**,
+          რომ Linux აპები გრაფიკულად გამეშვა.
+        </p>
+        <div class="hero-cta">
+          <a class="btn" href="mailto:temo588@din.ge">დამიკავშირდი</a>
+          <a class="btn ghost" href="https://github.com/avtotrainer/temo" target="_blank" rel="noopener">🐙 GitHub რეპო</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <h2>ჩემ შესახებ</h2>
+        <div class="card" style="max-width:900px; margin:0 auto">
+          <p class="muted" style="margin:0">
+            პრაქტიკაში ვისწავლე Linux-ის ინსტალაცია/განახლება, GNOME გარემო, საბაზო ტერმინალი
+            (<code>pwd, ls, cd, mkdir, touch, cat, nano, rm</code>), Google Workspace (Docs/Sheets/Slides + Chat/Meet),
+            Git/GitHub, GitHub Pages და მცირე Bash სკრიპტინგი. გუნდურად ვმუშაობდი ორ-კაციან ჯგუფში, თუმცა მქონდა
+            საკუთარი დამოუკიდებელი სამუშაო გარემო.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="container">
+        <h2>პროექტები</h2>
+        <p class="muted" style="text-align:center; max-width:760px; margin:0 auto 10px">
+          შერჩეული ნამუშევრები:
+        </p>
+        <div class="grid cols-3">
+          <article class="card">
+            <h3 style="margin:0">📄 პერსონალური გვერდი</h3>
+            <span class="tag">HTML/CSS</span> <span class="tag">GitHub Pages</span>
+            <p class="muted">ერთგვერდიანი საიტი ჩემი ბიოსა და საკონტაქტო ინფორმაციით.</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap">
+              <!-- როცა გექნება live ბმული, ჩაანაცვლე # -->
+              <a class="btn ghost" href="#" target="_blank">Live</a>
+              <a class="btn ghost" href="https://github.com/avtotrainer/temo" target="_blank" rel="noopener">Source</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3 style="margin:0">🔧 ავტო-კომიტის სკრიპტი</h3>
+            <span class="tag">Bash</span> <span class="tag">Git</span>
+            <p class="muted">სკრიპტი, რომელიც timestamp-ს ამატებს და ავტომატურად commit/push-ს აკეთებს.</p>
+          </article>
+
+          <article class="card">
+            <h3 style="margin:0">🔐 კრიპტო-დემო</h3>
+            <span class="tag">CLI</span> <span class="tag">SHA-256</span>
+            <p class="muted">ფაილის ჰაშის მიღება და კონტროლი ტერმინალიდან.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="container">
+        <h2>უნარები</h2>
+        <div class="grid cols-2">
+          <div class="card">
+            <h3 style="margin:0 0 6px">ტექნოლოგიები</h3>
+            <p class="muted">Linux (Manjaro/Ubuntu) · GNOME · Git · GitHub · GitHub Pages · Bash · WSL/WSLg</p>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 6px">რბილი უნარები</h3>
+            <p class="muted">გუნდური მუშაობა · კომუნიკაცია (Google Chat/Meet) · პრეზენტაცია (Slides) · პრობლემების გადაჭრა</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <h2>კონტაქტი</h2>
+        <div class="grid cols-2">
+          <div class="card">
+            <p class="muted">მომწერე ელ-ფოსტაზე ან გადახედე რეპოზიტორს GitHub-ზე.</p>
+            <p>✉️ <a href="mailto:temo588@din.ge">temo588@din.ge</a></p>
+            <p>🐙 <a href="https://github.com/avtotrainer/temo" target="_blank" rel="noopener">github.com/avtotrainer/temo</a></p>
+          </div>
+          <div class="card">
+            <form action="https://formspree.io/f/your-id" method="POST">
+              <label>სახელი <input name="name" required></label>
+              <label>ელ-ფოსტა <input type="email" name="email" required></label>
+              <label>შეტყობინება <textarea name="message" rows="3" required></textarea></label>
+              <button class="btn" type="submit">გაგზავნა</button>
+              <small class="muted">* თუ Formspree არ გამოიყენება, ამ ბლოკის ამოღება შეგიძლია.</small>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="sep"></div>
+      <div class="foot">
+        <span>© <span id="y"></span> თემო დიასამიძე</span>
+        <span class="muted">განახლდა: <span id="lm"></span></span>
+        <span class="muted">რეპო: <a href="https://github.com/avtotrainer/temo" target="_blank" rel="noopener">avtotrainer/temo</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+    document.getElementById('lm').textContent = new Date(document.lastModified).toLocaleDateString('ka-GE');
+  </script>
+
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Person",
+    "name":"თემო დიასამიძე",
+    "email":"mailto:temo588@din.ge",
+    "sameAs":["https://github.com/avtotrainer/temo"]
+  }
+  </script>
+</body>
+</html>
